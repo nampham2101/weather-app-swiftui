@@ -9,13 +9,17 @@ import SwiftUI
 
 struct ContentView: View {
     var body: some View {
-        VStack {
-            Image(systemName: "globe")
-                .imageScale(.large)
-                .foregroundStyle(.tint)
-            Text("Hello, world!")
+        NavigationStack {
+            VStack {
+                NavigationLink("Go to Details") {
+                    DetailsView()
+                }
+                
+                Spacer()
+            }
+            .navigationTitle(Text("Home"))
+            .navigationBarTitleDisplayMode(.inline)
         }
-        .padding()
     }
 }
 
