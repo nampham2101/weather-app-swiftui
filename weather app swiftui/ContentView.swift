@@ -11,6 +11,7 @@ struct ContentView: View {
     var body: some View {
         NavigationStack {
             VStack {
+                Text("MY LOCATION")
                 NavigationLink("Go to Details") {
                     DetailsView()
                 }
