@@ -1,0 +1,34 @@
+//
+//  LocationManager.swift
+//  weather app swiftui
+//
+//  Created by Nam Pham on 18/9/25.
+//
+
+import CoreLocation
+
+class LocationManager: NSObject, CLLocationManagerDelegate {
+    private let manager = CLLocationManager()
+    private var continuation: CheckedContinuation<CLLocation, Never>?
+    
+    override init() {
+        super.init()
+        manager.delegate = self
+        manager.desiredAccuracy = kCLLocationAccuracyBest
+        manager.requestWhenInUseAuthorization()
+    }
+    
+    func requestLocation() async -> CLLocation {
+        return await withCheckedContinuation { continuation in
+            self.continuation = continuation
+            self.manager.requestLocation()
+        }
+    }
+    
+    func locationManager(_ manager: CLLocationManager, didUpdateLocations locations: [CLLocation]) {
+        if let location = locations.last {
+            continuation?.resume(returning: location)
+            continuation = nil
+        }
+    }
+}
