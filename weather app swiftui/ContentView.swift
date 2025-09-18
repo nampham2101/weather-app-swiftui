@@ -11,7 +11,11 @@ struct ContentView: View {
     var body: some View {
         NavigationStack {
             VStack {
-                Text("Home Screen")
+                NavigationLink("Go to Details") {
+                    DetailsView()
+                }
+                
+                Spacer()
             }
             .navigationTitle(Text("Home"))
             .navigationBarTitleDisplayMode(.inline)
