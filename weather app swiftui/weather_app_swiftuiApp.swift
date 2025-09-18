@@ -9,6 +9,16 @@ import SwiftUI
 
 @main
 struct weather_app_swiftuiApp: App {
+    init() {
+        let appearance = UINavigationBarAppearance()
+        appearance.configureWithOpaqueBackground()
+        appearance.backgroundColor = UIColor.systemGray
+        appearance.titleTextAttributes = [.foregroundColor: UIColor.white]        // normal title
+
+        UINavigationBar.appearance().standardAppearance = appearance
+        UINavigationBar.appearance().scrollEdgeAppearance = appearance
+    }
+    
     var body: some Scene {
         WindowGroup {
             ContentView()

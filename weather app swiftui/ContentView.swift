@@ -8,9 +8,15 @@
 import SwiftUI
 
 struct ContentView: View {
+    @StateObject private var viewModel = WeatherViewModel()
+    
     var body: some View {
         NavigationStack {
             VStack {
+                Text("MY LOCATION")
+                if ((viewModel.weatherData?.location) != nil) {
+                    Text((viewModel.weatherData?.location.name)!)
+                }
                 NavigationLink("Go to Details") {
                     DetailsView()
                 }
@@ -19,10 +25,15 @@ struct ContentView: View {
             }
             .navigationTitle(Text("Home"))
             .navigationBarTitleDisplayMode(.inline)
+            .onAppear {
+                Task {
+                    await viewModel.getCurrentWeather()
+                }
+            }
         }
     }
 }
 
-#Preview {
-    ContentView()
-}
+//#Preview {
+//    ContentView()
+//}
