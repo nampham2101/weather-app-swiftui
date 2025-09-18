@@ -31,4 +31,8 @@ class LocationManager: NSObject, CLLocationManagerDelegate {
             continuation = nil
         }
     }
+    
+    func locationManager(_ manager: CLLocationManager, didFailWithError error: Error) {
+        print("Location error: \(error.localizedDescription)")
+    }
 }
